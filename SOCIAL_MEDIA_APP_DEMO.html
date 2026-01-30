@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Automation - Interactive App Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .demo-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .demo-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .demo-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .phone-container {
+            max-width: 375px;
+            margin: 0 auto;
+            background: #000;
+            border-radius: 25px;
+            padding: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        .screen {
+            width: 100%;
+            height: 667px;
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .status-bar {
+            height: 44px;
+            background: #6200ea;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .app-content {
+            height: calc(100% - 44px);
+            overflow-y: auto;
+        }
+        
+        /* Login Screen Styles */
+        .login-screen {
+            padding: 40px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .app-logo {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        
+        .app-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 8px;
+        }
+        
+        .app-tagline {
+            color: rgba(255,255,255,0.8);
+            font-size: 16px;
+        }
+        
+        .input-group {
+            margin-bottom: 16px;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+        
+        .input-field::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .input-field:focus {
+            border-color: rgba(255,255,255,0.8);
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .login-button {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .login-button:hover {
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+        }
+        
+        /* Home Screen Styles */
+        .home-screen {
+            display: none;
+        }
+        
+        .top-bar {
+            background: #6200ea;
+            color: white;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .dashboard-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .main-content {
+            padding: 24px;
+            background: #f8f9fa;
+            min-height: calc(100% - 60px);
+        }
+        
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .welcome-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .welcome-subtitle {
+            font-size: 16px;
+            color: #666;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid #f0f0f0;
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #6200ea;
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .features-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid #f0f0f0;
+            margin-bottom: 20px;
+        }
+        
+        .features-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 16px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-item:hover {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 12px 8px;
+        }
+        
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: #f0f8ff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 18px;
+        }
+        
+        .feature-text {
+            flex: 1;
+        }
+        
+        .feature-name {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 2px;
+        }
+        
+        .feature-desc {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        /* Content Creation Screen */
+        .content-screen {
+            display: none;
+            background: #f8f9fa;
+        }
+        
+        .content-header {
+            background: #6200ea;
+            color: white;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .back-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        .content-form {
+            padding: 24px;
+        }
+        
+        .form-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+        }
+        
+        .text-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .platform-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .platform-chip {
+            padding: 8px 16px;
+            background: #f0f0f0;
+            border: 2px solid transparent;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .platform-chip.active {
+            background: #e3f2fd;
+            border-color: #2196f3;
+            color: #1976d2;
+        }
+        
+        .media-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .media-btn {
+            padding: 12px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .media-btn:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+        
+        /* AI Verification Section */
+        .verification-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        
+        .verification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .verify-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .verify-btn:hover {
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.5);
+        }
+        
+        .verification-results {
+            display: none;
+            margin-top: 16px;
+        }
+        
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .result-badge {
+            text-align: center;
+            padding: 12px 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .badge-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        
+        .badge-label {
+            font-size: 10px;
+            opacity: 0.8;
+            margin-bottom: 2px;
+        }
+        
+        .badge-score {
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .overall-score {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        
+        .score-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .recommendations {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 12px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .recommendation-item {
+            font-size: 12px;
+            margin-bottom: 4px;
+            opacity: 0.9;
+        }
+        
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        
+        .action-btn {
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .primary-btn {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .secondary-btn {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .demo-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            z-index: 1000;
+            min-width: 200px;
+        }
+        
+        .controls-title {
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #333;
+            text-align: center;
+        }
+        
+        .demo-btn {
+            display: block;
+            width: 100%;
+            padding: 12px 16px;
+            margin: 8px 0;
+            background: #6200ea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-btn:hover {
+            background: #5500d4;
+            transform: translateY(-1px);
+        }
+        
+        .demo-btn.active {
+            background: #2196f3;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 8px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .demo-controls {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin: 0 auto 20px;
+                max-width: 375px;
+            }
+            
+            .demo-header {
+                margin-bottom: 20px;
+            }
+            
+            .demo-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-header">
+        <div class="demo-title">📱 Social Media Automation</div>
+        <div class="demo-subtitle">AI-Powered Content Safety & Automation Platform</div>
+    </div>
+
+    <div class="demo-controls">
+        <div class="controls-title">🎮 Demo Navigation</div>
+        <button class="demo-btn active" onclick="showLogin()">🔐 Login</button>
+        <button class="demo-btn" onclick="showDashboard()">📊 Dashboard</button>
+        <button class="demo-btn" onclick="showContentCreation()">✍️ Create Content</button>
+        <button class="demo-btn" onclick="showAnalytics()">📈 Analytics</button>
+        <button class="demo-btn" onclick="showSchedule()">📅 Schedule</button>
+    </div>
+
+    <div class="phone-container">
+        <div class="screen">
+            <div class="status-bar">
+                <span>9:41 AM</span>
+                <span>🔒 SocialAI Secure</span>
+                <span>🔋 100% 📶</span>
+            </div>
+            
+            <!-- Login Screen -->
+            <div class="app-content" id="loginScreen">
+                <div class="login-screen">
+                    <div class="app-logo">
+                        <div class="app-title">SocialAI</div>
+                        <div class="app-tagline">AI-Powered Social Media Automation</div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="email" class="input-field" placeholder="📧 Email Address" value="creator@socialai.com">
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="password" class="input-field" placeholder="🔒 Password" value="••••••••">
+                    </div>
+                    
+                    <button class="login-button" onclick="showDashboard()">
+                        Sign In with AI Protection
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Dashboard Screen -->
+            <div class="app-content home-screen" id="dashboardScreen">
+                <div class="top-bar">
+                    <div class="dashboard-title">Content Dashboard</div>
+                    <button class="logout-btn" onclick="showLogin()">Logout</button>
+                </div>
+                
+                <div class="main-content">
+                    <div class="welcome-section">
+                        <div class="welcome-title">Welcome Back, Alex</div>
+                        <div class="welcome-subtitle">Your AI-powered social media command center</div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">156</div>
+                            <div class="stat-label">Posts Created</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">Safety Score</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Scheduled Posts</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">4.2K</div>
+                            <div class="stat-label">Total Engagement</div>
+                        </div>
+                    </div>
+                    
+                    <div class="features-card">
+                        <div class="features-title">AI-Powered Features</div>
+                        <div class="feature-item" onclick="showContentCreation()">
+                            <div class="feature-icon">✍️</div>
+                            <div class="feature-text">
+                                <div class="feature-name">Smart Content Creation</div>
+                                <div class="feature-desc">AI-assisted writing with safety verification</div>
+                            </div>
+                        </div>
+                        <div class="feature-item" onclick="showAnalytics()">
+                            <div class="feature-icon">🔍</div>
+                            <div class="feature-text">
+                                <div class="feature-name">Content Safety Scanner</div>
+                                <div class="feature-desc">Plagiarism, fact-check, and safety analysis</div>
+                            </div>
+                        </div>
+                        <div class="feature-item" onclick="showSchedule()">
+                            <div class="feature-icon">📅</div>
+                            <div class="feature-text">
+                                <div class="feature-name">Intelligent Scheduling</div>
+                                <div class="feature-desc">Optimal posting times with AI insights</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📊</div>
+                            <div class="feature-text">
+                                <div class="feature-name">Advanced Analytics</div>
+                                <div class="feature-desc">Performance tracking and audience insights</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="features-card">
+                        <div class="features-title">Recent Activity</div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✅</div>
+                            <div class="feature-text">
+                                <div class="feature-name">Post Verified & Published</div>
+                                <div class="feature-desc">2 minutes ago • Safety Score: 96%</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">⚠️</div>
+                            <div class="feature-text">
+                                <div class="feature-name">Content Flagged for Review</div>
+                                <div class="feature-desc">15 minutes ago • Potential plagiarism detected</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📈</div>
+                            <div class="feature-text">
+                                <div class="feature-name">Engagement Spike Detected</div>
+                                <div class="feature-desc">1 hour ago • 340% increase on latest post</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content Creation Screen -->
+            <div class="app-content content-screen" id="contentScreen">
+                <div class="content-header">
+                    <button class="back-btn" onclick="showDashboard()">←</button>
+                    <div class="dashboard-title">Create Content</div>
+                    <button class="logout-btn">Save Draft</button>
+                </div>
+                
+                <div class="content-form">
+                    <div class="form-section">
+                        <div class="section-title">✍️ What's on your mind?</div>
+                        <textarea class="text-input" placeholder="Write your post here..." id="postContent">Check out this amazing new AI technology that's revolutionizing social media! 🚀 #AI #Innovation #SocialMedia</textarea>
+                        <div style="text-align: right; margin-top: 8px; font-size: 12px; color: #666;">
+                            <span id="charCount">98</span>/280 characters
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <div class="section-title">🌐 Select Platforms</div>
+                        <div class="platform-chips">
+                            <div class="platform-chip active">📘 Facebook</div>
+                            <div class="platform-chip active">🐦 Twitter</div>
+                            <div class="platform-chip">📷 Instagram</div>
+                            <div class="platform-chip">💼 LinkedIn</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <div class="section-title">📎 Add Media</div>
+                        <div class="media-buttons">
+                            <div class="media-btn">📷<br>Photo</div>
+                            <div class="media-btn">🎥<br>Video</div>
+                            <div class="media-btn">🎵<br>Audio</div>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Verification Section -->
+                    <div class="verification-section">
+                        <div class="verification-header">
+                            <div>
+                                <div class="section-title" style="color: white; margin: 0;">🛡️ AI Content Safety</div>
+                                <div style="font-size: 12px; opacity: 0.8;">Scan for plagiarism, fact-check, and safety issues</div>
+                            </div>
+                            <button class="verify-btn" onclick="runVerification()">
+                                <span id="verifyText">Verify Content</span>
+                            </button>
+                        </div>
+                        
+                        <div class="verification-results" id="verificationResults">
+                            <div class="overall-score">
+                                <div class="score-circle" id="overallScore">92%</div>
+                                <div style="font-size: 14px; font-weight: 600;">Overall Safety Score</div>
+                            </div>
+                            
+                            <div class="result-grid">
+                                <div class="result-badge">
+                                    <div class="badge-icon">✅</div>
+                                    <div class="badge-label">Plagiarism</div>
+                                    <div class="badge-score">Clean</div>
+                                </div>
+                                <div class="result-badge">
+                                    <div class="badge-icon">✅</div>
+                                    <div class="badge-label">Fact Check</div>
+                                    <div class="badge-score">95%</div>
+                                </div>
+                                <div class="result-badge">
+                                    <div class="badge-icon">⚠️</div>
+                                    <div class="badge-label">Safety</div>
+                                    <div class="badge-score">Medium</div>
+                                </div>
+                            </div>
+                            
+                            <div class="recommendations">
+                                <div style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">💡 AI Recommendations:</div>
+                                <div class="recommendation-item">• Consider adding more specific details about the AI technology</div>
+                                <div class="recommendation-item">• Verify claims with credible sources</div>
+                                <div class="recommendation-item">• Add relevant hashtags for better reach</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="action-btn secondary-btn">Schedule Post</button>
+                        <button class="action-btn primary-btn">Post Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Analytics Screen -->
+            <div class="app-content home-screen" id="analyticsScreen">
+                <div class="top-bar">
+                    <button class="back-btn" onclick="showDashboard()" style="background: none; border: none; color: white; font-size: 18px; cursor: pointer;">←</button>
+                    <div class="dashboard-title">Content Analytics</div>
+                    <button class="logout-btn">Export</button>
+                </div>
+                
+                <div class="main-content">
+                    <div class="welcome-section">
+                        <div class="welcome-title">AI Safety Insights</div>
+                        <div class="welcome-subtitle">Content verification and performance metrics</div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">847</div>
+                            <div class="stat-label">Content Scanned</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">23</div>
+                            <div class="stat-label">Issues Prevented</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">97.3%</div>
+                            <div class="stat-label">Avg Safety Score</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">5.2K</div>
+                            <div class="stat-label">Safe Posts Published</div>
+                        </div>
+                    </div>
+                    
+                    <div class="features-card">
+                        <div class="features-title">🔍 Recent Scans</div>
+                        <div class="feature-item">
+                            <div class="feature-icon" style="background: #e8f5e8;">✅</div>
+                            <div class="feature-text">
+                                <div class="feature-name">Tech Innovation Post</div>
+                                <div class="feature-desc">Safety: 92% • No plagiarism • Facts verified</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon" style="background: #fff3e0;">⚠️</div>
+                            <div class="feature-text">
+                                <div class="feature-name">Product Review Draft</div>
+                                <div class="feature-desc">Safety: 78% • Potential bias detected</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon" style="background: #ffebee;">❌</div>
+                            <div class="feature-text">
+                                <div class="feature-name">News Article Share</div>
+                                <div class="feature-desc">Safety: 45% • Misinformation risk</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="features-card">
+                        <div class="features-title">📊 AI Performance Metrics</div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🎯</div>
+                            <div class="feature-text">
+                                <div class="feature-name">Plagiarism Detection</div>
+                                <div class="feature-desc">99.2% accuracy • 0 false positives this week</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🔬</div>
+                            <div class="feature-text">
+                                <div class="feature-name">Fact Verification</div>
+                                <div class="feature-desc">94.7% accuracy • 156 claims verified</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🛡️</div>
+                            <div class="feature-text">
+                                <div class="feature-name">Safety Analysis</div>
+                                <div class="feature-desc">97.8% accuracy • 23 risks prevented</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Schedule Screen -->
+            <div class="app-content home-screen" id="scheduleScreen">
+                <div class="top-bar">
+                    <button class="back-btn" onclick="showDashboard()" style="background: none; border: none; color: white; font-size: 18px; cursor: pointer;">←</button>
+                    <div class="dashboard-title">Smart Scheduler</div>
+                    <button class="logout-btn">+ New</button>
+                </div>
+                
+                <div class="main-content">
+                    <div class="welcome-section">
+                        <div class="welcome-title">AI-Optimized Posting</div>
+                        <div class="welcome-subtitle">Schedule content for maximum engagement</div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Scheduled Posts</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">3:30 PM</div>
+                            <div class="stat-label">Optimal Time</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">+34%</div>
+                            <div class="stat-label">Engagement Boost</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">7</div>
+                            <div class="stat-label">Days Ahead</div>
+                        </div>
+                    </div>
+                    
+                    <div class="features-card">
+                        <div class="features-title">📅 Upcoming Posts</div>
+                        <div class="feature-item">
+                            <div class="feature-icon" style="background: #e3f2fd;">📘</div>
+                            <div class="feature-text">
+                                <div class="feature-name">Facebook • Today 3:30 PM</div>
+                                <div class="feature-desc">AI Innovation Post • Safety: 92% ✅</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon" style="background: #e8f5e8;">🐦</div>
+                            <div class="feature-text">
+                                <div class="feature-name">Twitter • Tomorrow 9:15 AM</div>
+                                <div class="feature-desc">Tech News Thread • Safety: 95% ✅</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon" style="background: #fff3e0;">📷</div>
+                            <div class="feature-text">
+                                <div class="feature-name">Instagram • Tomorrow 6:00 PM</div>
+                                <div class="feature-desc">Product Showcase • Pending verification ⏳</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="features-card">
+                        <div class="features-title">🤖 AI Scheduling Insights</div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📈</div>
+                            <div class="feature-text">
+                                <div class="feature-name">Peak Engagement Times</div>
+                                <div class="feature-desc">Weekdays 3-4 PM, Weekends 11 AM-12 PM</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🎯</div>
+                            <div class="feature-text">
+                                <div class="feature-name">Audience Activity</div>
+                                <div class="feature-desc">Highest on Tuesday & Thursday afternoons</div>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">💡</div>
+                            <div class="feature-text">
+                                <div class="feature-name">Content Recommendations</div>
+                                <div class="feature-desc">Tech content performs 40% better on weekdays</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showLogin() {
+            hideAllScreens();
+            document.getElementById('loginScreen').style.display = 'block';
+            updateActiveButton(0);
+        }
+        
+        function showDashboard() {
+            hideAllScreens();
+            document.getElementById('dashboardScreen').style.display = 'block';
+            updateActiveButton(1);
+        }
+        
+        function showContentCreation() {
+            hideAllScreens();
+            document.getElementById('contentScreen').style.display = 'block';
+            updateActiveButton(2);
+            updateCharCount();
+        }
+        
+        function showAnalytics() {
+            hideAllScreens();
+            document.getElementById('analyticsScreen').style.display = 'block';
+            updateActiveButton(3);
+        }
+        
+        function showSchedule() {
+            hideAllScreens();
+            document.getElementById('scheduleScreen').style.display = 'block';
+            updateActiveButton(4);
+        }
+        
+        function hideAllScreens() {
+            const screens = ['loginScreen', 'dashboardScreen', 'contentScreen', 'analyticsScreen', 'scheduleScreen'];
+            screens.forEach(screen => {
+                document.getElementById(screen).style.display = 'none';
+            });
+        }
+        
+        function updateActiveButton(index) {
+            document.querySelectorAll('.demo-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.demo-btn')[index]?.classList.add('active');
+        }
+        
+        function runVerification() {
+            const verifyBtn = document.querySelector('.verify-btn');
+            const verifyText = document.getElementById('verifyText');
+            const results = document.getElementById('verificationResults');
+            
+            // Show loading state
+            verifyText.innerHTML = '<div class="loading"></div>Analyzing...';
+            verifyBtn.disabled = true;
+            
+            // Simulate AI processing
+            setTimeout(() => {
+                verifyText.textContent = 'Verification Complete';
+                results.style.display = 'block';
+                verifyBtn.disabled = false;
+                
+                // Animate score
+                animateScore();
+            }, 3000);
+        }
+        
+        function animateScore() {
+            const scoreElement = document.getElementById('overallScore');
+            let currentScore = 0;
+            const targetScore = 92;
+            const increment = 2;
+            
+            const interval = setInterval(() => {
+                currentScore += increment;
+                scoreElement.textContent = currentScore + '%';
+                
+                if (currentScore >= targetScore) {
+                    clearInterval(interval);
+                    scoreElement.textContent = targetScore + '%';
+                }
+            }, 50);
+        }
+        
+        function updateCharCount() {
+            const textArea = document.getElementById('postContent');
+            const charCount = document.getElementById('charCount');
+            
+            if (textArea && charCount) {
+                textArea.addEventListener('input', function() {
+                    charCount.textContent = this.value.length;
+                    
+                    if (this.value.length > 280) {
+                        charCount.style.color = '#f44336';
+                    } else {
+                        charCount.style.color = '#666';
+                    }
+                });
+            }
+        }
+        
+        // Platform chip toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const platformChips = document.querySelectorAll('.platform-chip');
+            platformChips.forEach(chip => {
+                chip.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+            });
+            
+            // Media button hover effects
+            const mediaButtons = document.querySelectorAll('.media-btn');
+            mediaButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.style.background = '#e3f2fd';
+                    this.style.borderColor = '#2196f3';
+                    setTimeout(() => {
+                        this.style.background = '#f8f9fa';
+                        this.style.borderColor = '#e0e0e0';
+                    }, 200);
+                });
+            });
+        });
+        
+        // Initialize with login screen
+        showLogin();
+    </script>
+</body>
+</html>
